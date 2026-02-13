@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" type="image/x-icon" href="icon.png">
+  <style>
+    *,
+*::after,
+*::before {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --dark-color: #000;
+}
+
+.title {
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  margin-top: 50px;
+  top: 0;
+  left: 0;
+  color: white;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 5vw; /* Responsive font size based on viewport width */
+  text-shadow: 0px 0px 20px white;
+  z-index: 1000;
+  pointer-events: none;
+}
+
+body {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 100vh;
+  background-color: var(--dark-color);
+  overflow: hidden;
+  perspective: 1000px;
+  cursor: crosshair;
+}
+
+.night {
+  position: fixed;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  width: 100%;
+  height: 100%;
+  filter: blur(0.1vmin);
+  background-image: radial-gradient(ellipse at top, transparent 0%, var(--dark-color)), 
+    radial-gradient(ellipse at bottom, var(--dark-color), rgba(145, 233, 255, 0.2)), 
+    repeating-linear-gradient(220deg, rgb(0, 0, 0) 0px, rgb(0, 0, 0) 19px, transparent 19px, transparent 22px), 
+    repeating-linear-gradient(189deg, rgb(0, 0, 0) 0px, rgb(0, 0, 0) 19px, transparent 19px, transparent 22px), 
+    repeating-linear-gradient(148deg, rgb(0, 0, 0) 0px, rgb(0, 0, 0) 19px, transparent 19px, transparent 22px), 
+    linear-gradient(90deg, rgb(255, 255, 250), rgb(240, 240, 240));
+}
+
+.flowers {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.flower {
+  position: absolute;
+  transform-origin: center center;
+  z-index: 10;
+  animation: bloom-in 1s ease-out forwards;
+  opacity: 0;
+  width: 120px;
+  height: 120px;
+}
+
+.flower.fade-out {
+  animation: fade-out 1s ease-out forwards;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.flower img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  filter: drop-shadow(0 0 20px rgba(121, 134, 203, 0.6));
+}
+
+@keyframes bloom-in {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+  }
+  60% {
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fade-out {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+.instructions {
+  position: fixed;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 2vw; /* Responsive font size */
+  text-align: center;
+  opacity: 0.8;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+  pointer-events: none;
+  z-index: 1000;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Sparkle effect */
+.sparkle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  pointer-events: none;
+  animation: sparkle-float 2s ease-out forwards;
+}
+
+@keyframes sparkle-float {
+  0% {
+    transform: translate(0, 0) scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--tx), var(--ty)) scale(1);
+    opacity: 0;
+  }
+}
+
+/* Firefly trail */
+.firefly {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: radial-gradient(circle, rgba(34, 131, 7, 0.8) 0%, rgba(21, 138, 6, 0.4) 50%, transparent 100%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 5;
+  animation: firefly-fade 3s ease-out forwards;
+}
+
+@keyframes firefly-fade {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.5) translateY(-20px);
+  }
+}
+
+/* Media Queries for Responsiveness */
+@media (max-width: 768px) {
+  .title {
+    font-size: 8vw; /* Larger relative size for mobile */
+    margin-top: 30px;
+  }
+  .instructions {
+    font-size: 4vw; /* Larger relative size for mobile */
+    bottom: 20px;
+  }
+  .flower {
+    width: 80px; /* Smaller flowers on mobile */
+    height: 80px;
+  }
+}
+
+@media (max-width: 480px) {
+  .title {
+    font-size: 10vw; /* Even larger for very small screens */
+    margin-top: 20px;
+  }
+  .instructions {
+    font-size: 5vw;
+    bottom: 15px;
+  }
+  .flower {
+    width: 60px; /* Even smaller flowers */
+    height: 60px;
+  }
+}
+  </style>
+  <title>FLOWERS 4 U 💙</title>
+</head>
+<body>
+  <div class="night"></div>
+  <div class="flowers" id="flowersContainer"></div>
+  <h1 class="title"><span id="title">A small bloom for your day 💙</span></h1>
+  <div class="instructions">Click anywhereee🌸</div>
+
+  <script>
+    const flowersContainer = document.getElementById('flowersContainer');
+    // Array of flower images - add your own image files or URLs here
+    const flowerImages = [
+      "cornflower.png",  // Original cornflower
+      "flower2.png",     // Second flower image
+      "flower3.png"      // Third flower image
+    ];
+
+    // Flower management
+    let flowers = [];
+    const maxFlowers = 20; // Maximum number of flowers on screen
+
+    // Firefly trail variables
+    let fireflies = [];
+    const maxFireflies = 50; // Limit to prevent too many elements
+
+    // Function to create a firefly at mouse position
+    function createFirefly(x, y) {
+      const firefly = document.createElement('div');
+      firefly.className = 'firefly';
+      firefly.style.left = `${x}px`;
+      firefly.style.top = `${y}px`;
+      document.body.appendChild(firefly);
+      fireflies.push(firefly);
+
+      // Remove firefly after animation
+      setTimeout(() => {
+        firefly.remove();
+        fireflies = fireflies.filter(f => f !== firefly);
+      }, 3000);
+
+      // Limit fireflies
+      if (fireflies.length > maxFireflies) {
+        const oldest = fireflies.shift();
+        oldest.remove();
+      }
+    }
+
+    // Track mouse movement for firefly trail
+    document.addEventListener('mousemove', (e) => {
+      createFirefly(e.clientX, e.clientY);
+    });
+
+    // Handle both mouse and touch events for clicks
+    function handleInteraction(e) {
+      e.preventDefault(); // Prevent default touch behavior
+      const x = e.clientX || (e.touches && e.touches[0].clientX);
+      const y = e.clientY || (e.touches && e.touches[0].clientY);
+
+      // Randomly select a flower image
+      const randomImage = flowerImages[Math.floor(Math.random() * flowerImages.length)];
+
+      // Create flower
+      const flower = document.createElement("div");
+      flower.className = "flower";
+      flower.style.left = `${x}px`;
+      flower.style.top = `${y}px`;
+      flower.innerHTML = `<img src="${randomImage}" alt="flower">`;
+      flowersContainer.appendChild(flower);
+      flowers.push(flower);
+
+      // Remove oldest flower if too many (with fade-out)
+      if (flowers.length > maxFlowers) {
+        const oldestFlower = flowers[0];
+        oldestFlower.classList.add('fade-out');
+        setTimeout(() => {
+          oldestFlower.remove();
+          flowers.shift();
+        }, 1000); // Match fade-out animation duration
+      }
+
+      // Add sparkles for effect
+      for (let i = 0; i < 10; i++) {
+        const sparkle = document.createElement("div");
+        sparkle.className = "sparkle";
+        sparkle.style.left = `${x + (Math.random() - 0.5) * 100}px`;
+        sparkle.style.top = `${y + (Math.random() - 0.5) * 100}px`;
+        sparkle.style.setProperty('--tx', `${(Math.random() - 0.5) * 200}px`);
+        sparkle.style.setProperty('--ty', `${(Math.random() - 0.5) * 200}px`);
+        document.body.appendChild(sparkle);
+        setTimeout(() => sparkle.remove(), 2000);
+      }
+    }
+
+    // Add event listeners for both mouse and touch
+    document.addEventListener("click", handleInteraction);
+    document.addEventListener("touchstart", handleInteraction, { passive: false });
+  </script>
+</body>
+</html>
